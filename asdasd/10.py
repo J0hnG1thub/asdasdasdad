@@ -1,4 +1,4 @@
-# Создание собственных исключений
+
 
 class InvalidAgeError(Exception):
     pass
@@ -10,7 +10,7 @@ class WeakPasswordError(Exception):
     pass
 
 
-# Программа регистрации
+
 
 try:
     name = input("Введите имя: ")

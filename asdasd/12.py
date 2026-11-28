@@ -3,7 +3,6 @@ import json
 import os
 
 
-# Собственные исключения
 class BookNotFoundError(Exception):
     pass
 
@@ -20,11 +19,10 @@ class DamagedFileError(Exception):
     pass
 
 
-# Словарь библиотеки
 library = {}
 
 
-# Сохранение данных в файл
+
 def save_data():
     try:
         with open("library.json", "w", encoding="utf-8") as file:
@@ -37,7 +35,6 @@ def save_data():
         print("Операция сохранения завершена.")
 
 
-# Загрузка данных из файла
 def load_data():
     global library
 
@@ -72,7 +69,7 @@ def load_data():
         print("Загрузка данных завершена.")
 
 
-# Добавление книги
+
 def add_book():
     title = input("Введите название книги: ").strip()
     author = input("Введите автора: ").strip()
@@ -92,7 +89,6 @@ def add_book():
     save_data()
 
 
-# Поиск книги
 def search_book():
     title = input("Введите название книги: ").strip()
 
@@ -107,7 +103,7 @@ def search_book():
           "Выдана" if book["issued"] else "В библиотеке")
 
 
-# Выдача книги
+
 def issue_book():
     title = input("Введите название книги: ").strip()
 
@@ -123,7 +119,6 @@ def issue_book():
     save_data()
 
 
-# Возврат книги
 def return_book():
     title = input("Введите название книги: ").strip()
 
@@ -138,8 +133,6 @@ def return_book():
     print("Книга успешно возвращена!")
     save_data()
 
-
-# Главное меню
 def main():
     while True:
         print("\n===== БИБЛИОТЕКА =====")
@@ -199,8 +192,6 @@ def main():
         except OSError as e:
             print("Ошибка работы с файлом:", e)
 
-
-# Запуск программы
 try:
     load_data()
 except (DamagedFileError, PermissionError, OSError) as e:
